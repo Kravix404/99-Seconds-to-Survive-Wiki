@@ -16,53 +16,106 @@
       </nav>
     </div>
   </header>
+
   <main class="flex-1 max-w-6xl w-full mx-auto p-6 space-y-6">
     <h2 class="text-3xl font-extrabold text-white mb-6 border-b border-tacticalborder pb-2">Локации (Maps)</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       
-      <!-- The Lobby -->
+      <!-- Abyss -->
       <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
-        <img id="img-lobby" src="" class="w-full h-48 object-cover hidden" alt="The Lobby">
-        <div class="p-6 flex-1">
-          <h3 class="text-xl font-bold text-sky-400 mb-1">The Lobby</h3>
-          <p class="text-sm text-slate-300 mt-2">Лобби, где появляются выжившие. Безопасная зона.</p>
-        </div>
+        <img id="img-abyss" src="" class="w-full h-40 object-cover hidden" alt="Abyss">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Abyss</h3></div>
       </div>
 
-      <!-- Rootbound -->
+      <!-- Apartment -->
       <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
-        <img id="img-rootbound" src="" class="w-full h-48 object-cover hidden" alt="Rootbound">
-        <div class="p-6 flex-1">
-          <h3 class="text-xl font-bold text-sky-400 mb-1">Rootbound</h3>
-          <p class="text-sm text-slate-300 mt-2">Карта с корнями и деревьями.</p>
-        </div>
+        <img id="img-apartment" src="" class="w-full h-40 object-cover hidden" alt="Apartment">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Apartment</h3></div>
+      </div>
+
+      <!-- Overgrowth -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-overgrowth" src="" class="w-full h-40 object-cover hidden" alt="Overgrowth">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Overgrowth</h3></div>
       </div>
 
       <!-- Parasitic -->
       <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
-        <img id="img-parasitic" src="" class="w-full h-48 object-cover hidden" alt="Parasitic">
-        <div class="p-6 flex-1">
-          <h3 class="text-xl font-bold text-sky-400 mb-1">Parasitic</h3>
-          <p class="text-sm text-slate-300 mt-2">Зараженная местность.</p>
-        </div>
+        <img id="img-parasitic" src="" class="w-full h-40 object-cover hidden" alt="Parasitic">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Parasitic</h3></div>
+      </div>
+
+      <!-- Parasitic_Secondary -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-parasitic_secondary" src="" class="w-full h-40 object-cover hidden" alt="Parasitic_Secondary">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Parasitic_Secondary</h3></div>
+      </div>
+
+      <!-- Parasitic_Wilted -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-parasitic_wilted" src="" class="w-full h-40 object-cover hidden" alt="Parasitic_Wilted">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Parasitic_Wilted</h3></div>
       </div>
 
       <!-- Placeholder -->
       <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
-        <img id="img-placeholder" src="" class="w-full h-48 object-cover hidden" alt="Placeholder">
-        <div class="p-6 flex-1">
-          <h3 class="text-xl font-bold text-sky-400 mb-1">Placeholder</h3>
-          <p class="text-sm text-slate-300 mt-2">Неизвестная зона (временное название).</p>
-        </div>
+        <img id="img-placeholder" src="" class="w-full h-40 object-cover hidden" alt="Placeholder">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Placeholder</h3></div>
+      </div>
+
+      <!-- Placeholder_Secondary -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-placeholder_secondary" src="" class="w-full h-40 object-cover hidden" alt="Placeholder_Secondary">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Placeholder_Secondary</h3></div>
+      </div>
+
+      <!-- Rootbound -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-rootbound" src="" class="w-full h-40 object-cover hidden" alt="Rootbound">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Rootbound</h3></div>
+      </div>
+
+      <!-- Submerged -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-submerged" src="" class="w-full h-40 object-cover hidden" alt="Submerged">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Submerged</h3></div>
+      </div>
+
+      <!-- Submerged Classic -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-submerged_classic" src="" class="w-full h-40 object-cover hidden" alt="Submerged Classic">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Submerged Classic</h3></div>
+      </div>
+
+      <!-- Submerged Origins -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-submerged_origins" src="" class="w-full h-40 object-cover hidden" alt="Submerged Origins">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Submerged Origins</h3></div>
+      </div>
+
+      <!-- Submerged_Glowtide -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-submerged_glowtide" src="" class="w-full h-40 object-cover hidden" alt="Submerged_Glowtide">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Submerged_Glowtide</h3></div>
+      </div>
+
+      <!-- Submerged_Secondary -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-submerged_secondary" src="" class="w-full h-40 object-cover hidden" alt="Submerged_Secondary">
+        <div class="p-5 flex-1"><h3 class="text-lg font-bold text-sky-400 mb-1">Submerged_Secondary</h3></div>
       </div>
 
     </div>
   </main>
+
   <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto">99 SECONDS TO SURVIVE // WIKI</footer>
   
   <script>
     // Подтягиваем картинки из localStorage
-    ['lobby', 'rootbound', 'parasitic', 'placeholder'].forEach(map => {
+    const mapsList = ['abyss', 'apartment', 'overgrowth', 'parasitic', 'parasitic_secondary', 'parasitic_wilted', 'placeholder', 'placeholder_secondary', 'rootbound', 'submerged', 'submerged_classic', 'submerged_origins', 'submerged_glowtide', 'submerged_secondary'];
+    
+    mapsList.forEach(map => {
       const url = localStorage.getItem('map_img_' + map);
       if (url) {
         const img = document.getElementById('img-' + map);
