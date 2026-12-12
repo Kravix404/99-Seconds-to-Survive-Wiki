@@ -40,5 +40,35 @@
   </main>
   <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto">99 SECONDS TO SURVIVE // WIKI</footer>
   <script>const audioUrl = localStorage.getItem('music_harvester'); if(audioUrl){document.getElementById('musicBox').innerHTML = `<h3 class="text-xs font-mono text-slate-400 uppercase mb-2">Theme</h3><audio controls class="w-full"><source src="${audioUrl}" type="audio/mpeg"></audio>`;}</script>
+  <!-- Кнопка "Предложить правку" -->
+  <div class="text-center mt-8 mb-4">
+    <button onclick="openEditModal(document.title)" class="px-6 py-2 bg-obsidian hover:bg-slatepanel border border-tacticalborder hover:border-amber-500 rounded-xl text-sm font-semibold text-amber-400 transition-all shadow-lg">
+      ✏️ Предложить правку на этой странице
+    </button>
+  </div>
+
+  <script>
+    // Функция для заявок
+    function openEditModal(pageTitle) {
+      const reason = prompt(`Что нужно исправить на странице "${pageTitle}"?\n\nОпишите ошибку или неточность:`);
+      if (reason && reason.trim() !== '') {
+        // Получаем текущие заявки
+        const edits = JSON.parse(localStorage.getItem('99s_edits') || '[]');
+        
+        // Добавляем новую
+        edits.push({
+          article: pageTitle,
+          author: 'Аноним',
+          reason: reason.trim(),
+          date: new Date().toLocaleString()
+        });
+        
+        // Сохраняем обратно
+        localStorage.setItem('99s_edits', JSON.stringify(edits));
+        
+        alert('Спасибо! Заявка отправлена на модерацию.');
+      }
+    }
+  </script>
 </body>
 </html>
