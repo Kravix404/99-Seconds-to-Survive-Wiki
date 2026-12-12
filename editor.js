@@ -11,7 +11,7 @@ if (savedContent) {
 
 // Если режим редактора включен
 if (isEditMode) {
-  // 1. Создаем кнопки
+  // 1. Создаем кнопки управления
   if (!document.getElementById('edit-controls')) {
     const controls = document.createElement('div');
     controls.id = 'edit-controls';
@@ -26,9 +26,20 @@ if (isEditMode) {
   // 2. Добавляем стили
   const style = document.createElement('style');
   style.innerHTML = `
-    /* Запрещаем выделять текст при перетаскивании, чтобы не мешало */
-    .edit-active .draggable-item { user-select: none; }
-    .edit-active .draggable-item p, .edit-active .draggable-item h1, .edit-active .draggable-item h2, .edit-active .draggable-item h3, .edit-active .draggable-item h4, .edit-active .draggable-item span { user-select: text; }
+    /* Отключаем выделение текста во всем контейнере для перетаскивания */
+    .edit-active .draggable-container {
+      user-select: none;
+    }
+    /* Разрешаем выделять текст только внутри карточки */
+    .edit-active .draggable-item p, 
+    .edit-active .draggable-item h1, 
+    .edit-active .draggable-item h2, 
+    .edit-active .draggable-item h3, 
+    .edit-active .draggable-item h4, 
+    .edit-active .draggable-item span,
+    .edit-active .draggable-item div:not(.drag-handle) {
+      user-select: text;
+    }
     
     .drag-handle {
       display: flex;
@@ -43,12 +54,15 @@ if (isEditMode) {
       width: 32px;
       height: 32px;
       background: #11151c;
-      border: 1px solid #f59e0b;
+      border: 2px solid #f59e0b;
       border-radius: 50%;
       z-index: 100;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+      transition: transform 0.1s;
     }
+    .drag-handle:hover { transform: scale(1.1); }
     .drag-handle:active { cursor: grabbing; }
+    
     .sortable-ghost { opacity: 0.4; background-color: #2d3748 !important; border: 2px dashed #f59e0b !important; }
     .sortable-chosen { border: 2px solid #f59e0b !important; box-shadow: 0 0 15px rgba(245, 158, 11, 0.4) !important; }
   `;
@@ -66,25 +80,24 @@ if (isEditMode) {
   const script = document.createElement('script');
   script.src = 'https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js';
   script.onload = () => {
-    // Ищем все элементы, внутри которых лежат карточки (исключаем мелкие блоки)
     const containers = document.querySelectorAll('main .space-y-4, main .grid');
     
     containers.forEach(container => {
-      // Не делаем перетаскивание для мелких контейнеров (например, кнопок)
       if (container.children.length < 2) return;
+      
+      container.classList.add('draggable-container'); // Добавляем класс для user-select: none
 
       Array.from(container.children).forEach(child => {
-        // Пропускаем элементы без фона (чтобы не ломать верстку)
         if (child.tagName === 'BR' || child.tagName === 'HR') return;
-
+        
         child.classList.add('draggable-item');
-        child.style.position = 'relative'; // Чтобы иконка была внутри карточки
+        child.style.position = 'relative';
 
         if (!child.querySelector('.drag-handle')) {
           const handle = document.createElement('div');
           handle.className = 'drag-handle';
           handle.innerHTML = '⠿';
-          handle.title = 'Перетащить блок';
+          handle.title = 'Перетащить';
           child.appendChild(handle);
         }
       });
@@ -92,9 +105,16 @@ if (isEditMode) {
       // Инициализируем перетаскивание
       new Sortable(container, {
         animation: 150,
-        handle: '.drag-handle', // Тянем ТОЛЬКО за иконку, чтобы не мешать выделять текст
+        handle: '.drag-handle',
         ghostClass: 'sortable-ghost',
-        chosenClass: 'sortable-chosen'
+        chosenClass: 'sortable-chosen',
+        // ВАЖНО: на время перетаскивания отключаем редактирование, чтобы браузер не мешал
+        onStart: function(evt) {
+          document.querySelector('main').setAttribute('contenteditable', 'false');
+        },
+        onEnd: function(evt) {
+          document.querySelector('main').setAttribute('contenteditable', 'true');
+        }
       });
     });
   };
@@ -107,8 +127,8 @@ window.savePageChanges = function() {
   if (!main) return;
 
   const clone = main.cloneNode(true);
-  // Удаляем иконки перетаскивания перед сохранением
   clone.querySelectorAll('.drag-handle').forEach(el => el.remove());
+  clone.classList.remove('draggable-container');
   
   localStorage.setItem('edited_page_' + pageKey, clone.innerHTML);
   alert('Изменения сохранены!');
