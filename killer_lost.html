@@ -32,12 +32,16 @@
 
       <div class="space-y-4">
         <h2 class="text-xl font-bold text-white border-b border-tacticalborder pb-2">Способности</h2>
-        <div class="text-sm text-slate-400 italic">Информация о способностях отсутствует (W.I.P.).</div>
+        <div class="bg-obsidian border border-tacticalborder rounded-xl p-4">
+          <p class="text-sm text-slate-400 italic">Информация о способностях отсутствует (W.I.P.).</p>
+        </div>
       </div>
 
       <div class="mt-8 space-y-2">
         <h2 class="text-xl font-bold text-white border-b border-tacticalborder pb-2">Лор</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">N/A. Lost Knight is dedicated to serving the Resolver. He is afraid of disapproval.</p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          N/A. Lost Knight is dedicated to serving the Resolver. He is afraid of disapproval.
+        </p>
       </div>
     </div>
 
@@ -61,11 +65,13 @@
   <script>
     const audioUrl = localStorage.getItem('music_lost_normal');
     if(audioUrl){ document.getElementById('musicBox').innerHTML = `<h3 class="text-xs font-mono text-slate-400 uppercase mb-2">Chase Theme</h3><audio controls class="w-full"><source src="${audioUrl}" type="audio/mpeg"></audio>`; }
+    
     function renderComments() {
       const list = document.getElementById('commentsList'); const comments = JSON.parse(localStorage.getItem('99s_comments') || '[]'); const pageComments = comments.filter(c => c.article === 'Lost Knight');
       if (pageComments.length === 0) { list.innerHTML = '<p class="text-sm text-slate-400">Нет комментариев.</p>'; return; }
       list.innerHTML = pageComments.map((c) => `<div class="bg-obsidian border border-tacticalborder rounded-xl p-4"><div class="flex justify-between mb-1"><span class="font-bold text-amber-400">${c.author}</span><span class="text-xs text-slate-500">${c.date}</span></div><p class="text-sm text-slate-300">${c.text}</p></div>`).join('');
     }
+    
     function postComment() {
       const author = document.getElementById('commentAuthor').value.trim() || 'Аноним'; const text = document.getElementById('commentText').value.trim(); if (!text) return;
       let comments = JSON.parse(localStorage.getItem('99s_comments') || '[]'); comments.push({ article: 'Lost Knight', author, text, date: new Date().toLocaleString() }); localStorage.setItem('99s_comments', JSON.stringify(comments));
