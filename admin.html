@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>99STS Wiki - Админ-панель</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }, colors: { obsidian: '#090b0e', slatepanel: '#11151c', tacticalborder: '#1f2733' } } } }
+  </script>
+  <style>
+    body { background-color: #090b0e; background-image: linear-gradient(to right, rgba(31, 39, 51, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 39, 51, 0.35) 1px, transparent 1px); background-size: 32px 32px; color: #e2e8f0; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <header class="border-b border-tacticalborder bg-obsidian/95 p-4 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-mono font-bold text-black shadow-lg">99S</div>
+        <h1 class="text-xl font-bold text-white tracking-tight">АДМИН-ПАНЕЛЬ</h1>
+      </a>
+      <a href="index.html" class="text-sm font-semibold text-slate-300 hover:text-amber-400 transition-all">← На главную</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto p-6 space-y-6">
+    <!-- Экран входа -->
+    <div id="loginScreen" class="bg-slatepanel border border-tacticalborder rounded-2xl p-8 shadow-xl text-center">
+      <h2 class="text-2xl font-bold text-white mb-4">Терминал доступа</h2>
+      <p class="text-sm text-slate-400 mb-6">Введите мастер-ключ для входа в систему.</p>
+      <textarea id="masterKeyInput" rows="3" class="w-full bg-obsidian border border-tacticalborder focus:border-amber-500 rounded-xl p-3 font-mono text-xs text-emerald-300 break-all focus:outline-none mb-4" placeholder="99S-OMEGA-ROOT-..."></textarea>
+      <button onclick="verifyMasterKey()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-obsidian font-extrabold text-sm uppercase tracking-wider shadow-lg">Войти</button>
+      <p id="loginError" class="text-rose-500 text-sm mt-3 hidden">Неверный ключ доступа!</p>
+    </div>
+
+    <!-- Экран админки (скрыт по умолчанию) -->
+    <div id="adminPanel" class="hidden space-y-6">
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6">
+        <h2 class="text-xl font-bold text-emerald-400 mb-4">Доступ разрешён</h2>
+        <p class="text-sm text-slate-300 mb-4">Добро пожаловать в панель управления 99S Wiki.</p>
+        <button onclick="lockSession()" class="px-4 py-2 bg-rose-500/15 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-semibold">🔒 Заблокировать сессию</button>
+      </div>
+      
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6">
+        <h3 class="text-lg font-bold text-white mb-4">Управление музыкой</h3>
+        <p class="text-sm text-slate-400 mb-4">Здесь вы можете привязать ссылки на MP3 к убийцам и картам.</p>
+        <!-- Заглушка для будущего CMS -->
+        <div class="text-sm text-slate-500 italic p-4 bg-obsidian rounded-xl border border-tacticalborder">
+          Интерфейс CMS будет добавлен здесь (выбор персонажа и поля для ссылок).
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto">
+    <p>99 SECONDS TO SURVIVE // ADMIN TERMINAL</p>
+  </footer>
+
+  <script>
+    // ВАШ ПАРОЛЬ (ВВЕДИТЕ СЮДА СВОЙ 256-СИМВОЛЬНЫЙ КЛЮЧ)
+    const MASTER_KEY = "99S-OMEGA-ROOT-X7K9P2M4V8L1Q6W3Z5N0B8C4D2F7G9H1J3K5L7M9N2P4Q6R8S0T2V4W6X8Y0Z1A3B5C7D9E1F3G5H7J9K1L3M5N7P9Q1R3S5T7U9V1W3X5Y7Z9A2B4C6D8E0F2G4H6J8K0L2M4N6P8Q0R2S4T6U8V0W2X4Y6Z8-SIGMA-VAULT-2026-AUTH-TOKEN-MAX-ENTROPY-9948271650394817263549081726354";
+
+    function verifyMasterKey() {
+      const input = document.getElementById("masterKeyInput").value.trim();
+      const errorText = document.getElementById("loginError");
+
+      if (input === MASTER_KEY) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        errorText.classList.add("hidden");
+        sessionStorage.setItem("99s_admin_auth", "true"); // Запоминаем вход
+      } else {
+        errorText.classList.remove("hidden");
+      }
+    }
+
+    function lockSession() {
+      sessionStorage.removeItem("99s_admin_auth");
+      location.reload();
+    }
+
+    // Проверяем, не залогинен ли уже пользователь
+    if (sessionStorage.getItem("99s_admin_auth") === "true") {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("adminPanel").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
