@@ -16,161 +16,62 @@
       </nav>
     </div>
   </header>
+
   <main class="flex-1 max-w-4xl w-full mx-auto p-6 space-y-8">
     <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-8 shadow-xl relative overflow-hidden">
       <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+      
       <div class="flex items-center gap-4 mb-6 relative z-10">
         <div class="w-20 h-20 bg-amber-500/20 rounded-2xl flex items-center justify-center text-4xl border border-amber-500/30">💀</div>
-        <div>
-          <h1 class="text-4xl font-extrabold text-white">Harvester</h1>
-          <p class="text-sm font-mono text-amber-400 mt-1">Melee / Snowballer Killer</p>
-        </div>
+        <div><h1 class="text-4xl font-extrabold text-white">Harvester</h1><p class="text-sm font-mono text-amber-400 mt-1">Melee / Snowballer Killer</p></div>
       </div>
-      <p class="text-slate-300 text-lg leading-relaxed border-l-4 border-amber-500 pl-4 py-2 my-6 italic">
-        "Lights out."
-      </p>
-      <div id="musicBox" class="bg-obsidian border border-tacticalborder rounded-xl p-4 mb-6"><h3 class="text-xs font-mono text-slate-400 uppercase mb-2">Theme</h3><div class="text-sm text-slate-500 italic">Музыка не добавлена.</div></div>
+
+      <p class="text-slate-300 text-lg leading-relaxed border-l-4 border-amber-500 pl-4 py-2 my-6 italic">"Lights out."</p>
+
+      <div id="musicBox" class="bg-obsidian border border-tacticalborder rounded-xl p-4 mb-6"><h3 class="text-xs font-mono text-slate-400 uppercase mb-2">Chase Theme</h3><div class="text-sm text-slate-500 italic">Музыка не добавлена.</div></div>
+
       <div class="space-y-4">
         <h2 class="text-xl font-bold text-white border-b border-tacticalborder pb-2">Способности</h2>
-        <div class="text-sm text-slate-400 italic">Информация о способностях отсутствует.</div>
+        <div class="text-sm text-slate-400 italic">Информация о способностях отсутствует (W.I.P.).</div>
       </div>
-      <div class="mt-8 space-y-2"><h2 class="text-xl font-bold text-white border-b border-tacticalborder pb-2">Лор</h2><p class="text-sm text-slate-300 leading-relaxed">N/A. Harvester is the oldest one out of the roster. He is afraid of animals, specifically ones with claws.</p></div>
+
+      <div class="mt-8 space-y-2">
+        <h2 class="text-xl font-bold text-white border-b border-tacticalborder pb-2">Лор</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">N/A. Harvester is the oldest one out of the roster. He is afraid of animals, specifically ones with claws.</p>
+      </div>
     </div>
-    <div class="text-center mt-6"><a href="killers.html" class="inline-block px-6 py-2 bg-slatepanel border border-tacticalborder hover:border-amber-500 rounded-xl text-sm font-semibold transition-all">← Вернуться</a></div>
+
+    <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6 mt-6">
+      <h3 class="text-lg font-bold text-white mb-4">Комментарии</h3>
+      <div id="commentsList" class="space-y-3 mb-4"></div>
+      <div class="flex gap-2">
+        <input id="commentAuthor" type="text" placeholder="Ник" class="w-24 bg-obsidian border border-tacticalborder rounded-xl px-3 py-2 text-sm text-white">
+        <input id="commentText" type="text" placeholder="Написать..." class="flex-1 bg-obsidian border border-tacticalborder rounded-xl px-3 py-2 text-sm text-white">
+        <button onclick="postComment()" class="px-4 py-2 bg-amber-500 text-obsidian rounded-xl text-sm font-bold">Отправить</button>
+      </div>
+    </div>
+    
+    <div class="text-center mt-6"><a href="killers.html" class="inline-block px-6 py-2 bg-slatepanel border border-tacticalborder hover:border-amber-500 rounded-xl text-sm font-semibold transition-all">← Вернуться к списку убийц</a></div>
   </main>
-  <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto">99 SECONDS TO SURVIVE // WIKI</footer>
-  <script>const audioUrl = localStorage.getItem('music_harvester'); if(audioUrl){document.getElementById('musicBox').innerHTML = `<h3 class="text-xs font-mono text-slate-400 uppercase mb-2">Theme</h3><audio controls class="w-full"><source src="${audioUrl}" type="audio/mpeg"></audio>`;}</script>
-  <!-- Кнопка "Предложить правку" -->
-  <div class="text-center mt-8 mb-4">
-    <button onclick="openEditModal(document.title)" class="px-6 py-2 bg-obsidian hover:bg-slatepanel border border-tacticalborder hover:border-amber-500 rounded-xl text-sm font-semibold text-amber-400 transition-all shadow-lg">
-      ✏️ Предложить правку на этой странице
-    </button>
-  </div>
 
-    <!-- Универсальная система предложения правок -->
-  <style>
-    #edit-tooltip {
-      position: absolute;
-      display: none;
-      background-color: #1f2937;
-      border: 1px solid #f59e0b;
-      color: #f59e0b;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      cursor: pointer;
-      z-index: 9999;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-      transition: opacity 0.15s ease;
-    }
-    #edit-tooltip:hover {
-      background-color: #f59e0b;
-      color: #090b0e;
-    }
-  </style>
+  <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto"><p>99 SECONDS TO SURVIVE // COMMUNITY WIKI</p></footer>
 
-  <div id="edit-tooltip" onclick="openEditPopup()">✏️ Предложить правку</div>
-
+  <script src="editor.js"></script>
+  <script src="suggest-edit.js"></script>
   <script>
-    let selectedText = '';
-    let selectedPage = document.title;
-
-    // Отслеживаем выделение мыши
-    document.addEventListener('mouseup', function(e) {
-      const tooltip = document.getElementById('edit-tooltip');
-      const selection = window.getSelection().toString().trim();
-
-      // Если текст выделен (длиной больше 3 символов)
-      if (selection.length > 3) {
-        selectedText = selection;
-        
-        // Показываем плашку рядом с курсором
-        tooltip.style.display = 'block';
-        tooltip.style.left = (e.pageX + 10) + 'px';
-        tooltip.style.top = (e.pageY - 40) + 'px';
-        tooltip.style.opacity = '1';
-      } else {
-        tooltip.style.display = 'none';
-      }
-    });
-
-    // Скрываем плашку при клике в пустоту
-    document.addEventListener('mousedown', function(e) {
-      if (e.target.id !== 'edit-tooltip') {
-        document.getElementById('edit-tooltip').style.display = 'none';
-      }
-    });
-
-    // Открытие окна правки
-    function openEditPopup() {
-      document.getElementById('edit-tooltip').style.display = 'none';
-      
-      const author = prompt("Выделенный текст:\n\"" + selectedText + "\"\n\nВведите ваше имя (или оставьте пустым для Анонима):");
-      if (author === null) return; // Отмена
-      
-      const reason = prompt("Что именно не так с этим текстом? Как это исправить?");
-      if (!reason || reason.trim() === '') return;
-
-      // Сохраняем заявку
-      const edits = JSON.parse(localStorage.getItem('99s_edits') || '[]');
-      edits.push({
-        article: selectedPage,
-        originalText: selectedText,
-        reason: reason.trim(),
-        author: author.trim() || 'Аноним',
-        date: new Date().toLocaleString()
-      });
-      
-      localStorage.setItem('99s_edits', JSON.stringify(edits));
-      alert('Спасибо! Ваша заявка на правку отправлена модератору.');
+    const audioUrl = localStorage.getItem('music_harvester_normal');
+    if(audioUrl){ document.getElementById('musicBox').innerHTML = `<h3 class="text-xs font-mono text-slate-400 uppercase mb-2">Chase Theme</h3><audio controls class="w-full"><source src="${audioUrl}" type="audio/mpeg"></audio>`; }
+    function renderComments() {
+      const list = document.getElementById('commentsList'); const comments = JSON.parse(localStorage.getItem('99s_comments') || '[]'); const pageComments = comments.filter(c => c.article === 'Harvester');
+      if (pageComments.length === 0) { list.innerHTML = '<p class="text-sm text-slate-400">Нет комментариев.</p>'; return; }
+      list.innerHTML = pageComments.map((c) => `<div class="bg-obsidian border border-tacticalborder rounded-xl p-4"><div class="flex justify-between mb-1"><span class="font-bold text-amber-400">${c.author}</span><span class="text-xs text-slate-500">${c.date}</span></div><p class="text-sm text-slate-300">${c.text}</p></div>`).join('');
     }
-  </script>
-    <!-- СИСТЕМА РЕДАКТИРОВАНИЯ -->
-  <div id="edit-controls" class="fixed bottom-4 right-4 z-50 hidden flex-col gap-2">
-    <button onclick="savePageChanges()" class="px-4 py-3 bg-emerald-500 text-obsidian font-bold rounded-xl shadow-lg hover:bg-emerald-400 transition-all">💾 Сохранить изменения</button>
-    <button onclick="resetPageChanges()" class="px-4 py-2 bg-rose-500/80 text-white font-bold rounded-xl shadow-lg hover:bg-rose-500 transition-all text-xs">Сбросить страницу</button>
-  </div>
-
-  <script>
-    // Проверяем, включен ли режим редактора в админке
-    const isEditMode = localStorage.getItem('99s_edit_mode') === 'true';
-    const pageKey = window.location.pathname.split('/').pop() || 'index.html'; // Имя файла (например, killer_bloom.html)
-
-    if (isEditMode) {
-      // Показываем кнопки сохранения
-      document.getElementById('edit-controls').classList.remove('hidden');
-      document.getElementById('edit-controls').classList.add('flex');
-
-      // Делаем контент редактируемым
-      const mainContent = document.querySelector('main');
-      if (mainContent) {
-        mainContent.setAttribute('contenteditable', 'true');
-        mainContent.classList.add('outline-dashed', 'outline-2', 'outline-amber-500/30', 'focus:outline-amber-500', 'rounded-lg');
-      }
+    function postComment() {
+      const author = document.getElementById('commentAuthor').value.trim() || 'Аноним'; const text = document.getElementById('commentText').value.trim(); if (!text) return;
+      let comments = JSON.parse(localStorage.getItem('99s_comments') || '[]'); comments.push({ article: 'Harvester', author, text, date: new Date().toLocaleString() }); localStorage.setItem('99s_comments', JSON.stringify(comments));
+      document.getElementById('commentText').value = ''; renderComments();
     }
-
-    // Загружаем сохраненные изменения (если они есть)
-    const savedContent = localStorage.getItem('edited_page_' + pageKey);
-    if (savedContent) {
-      document.querySelector('main').innerHTML = savedContent;
-    }
-
-    // Сохраняем
-    function savePageChanges() {
-      const content = document.querySelector('main').innerHTML;
-      localStorage.setItem('edited_page_' + pageKey, content);
-      alert('Изменения сохранены! Они будут отображаться при следующем открытии.');
-    }
-
-    // Сбрасываем (удаляем сохранения и перезагружаем)
-    function resetPageChanges() {
-      if (confirm('Вы уверены? Все ваши изменения на этой странице будут удалены.')) {
-        localStorage.removeItem('edited_page_' + pageKey);
-        location.reload();
-      }
-    }
+    renderComments();
   </script>
 </body>
 </html>
