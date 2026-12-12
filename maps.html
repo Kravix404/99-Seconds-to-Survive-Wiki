@@ -19,12 +19,50 @@
   <main class="flex-1 max-w-6xl w-full mx-auto p-6 space-y-6">
     <h2 class="text-3xl font-extrabold text-white mb-6 border-b border-tacticalborder pb-2">Локации (Maps)</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-sky-400 mb-1">The Lobby</h3><p class="text-sm text-slate-300 mt-2">Лобби, где появляются выжившие. Безопасная зона.</p></div>
-      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-sky-400 mb-1">Rootbound</h3><p class="text-sm text-slate-300 mt-2">Карта с корнями и деревьями.</p></div>
-      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-sky-400 mb-1">Parasitic</h3><p class="text-sm text-slate-300 mt-2">Зараженная местность.</p></div>
-      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-sky-400 mb-1">Placeholder</h3><p class="text-sm text-slate-300 mt-2">Неизвестная зона (информация отсутствует).</p></div>
+      
+      <!-- The Lobby -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-lobby" src="" class="w-full h-48 object-cover hidden" alt="The Lobby">
+        <div class="p-6 flex-1">
+          <h3 class="text-xl font-bold text-sky-400 mb-1">The Lobby</h3>
+          <p class="text-sm text-slate-300 mt-2">Лобби, где появляются выжившие. Безопасная зона.</p>
+        </div>
+      </div>
+
+      <!-- Rootbound -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-rootbound" src="" class="w-full h-48 object-cover hidden" alt="Rootbound">
+        <div class="p-6 flex-1">
+          <h3 class="text-xl font-bold text-sky-400 mb-1">Rootbound</h3>
+          <p class="text-sm text-slate-300 mt-2">Карта с корнями и деревьями.</p>
+        </div>
+      </div>
+
+      <!-- Parasitic -->
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl overflow-hidden flex flex-col">
+        <img id="img-parasitic" src="" class="w-full h-48 object-cover hidden" alt="Parasitic">
+        <div class="p-6 flex-1">
+          <h3 class="text-xl font-bold text-sky-400 mb-1">Parasitic</h3>
+          <p class="text-sm text-slate-300 mt-2">Зараженная местность.</p>
+        </div>
+      </div>
+
     </div>
   </main>
   <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto">99 SECONDS TO SURVIVE // WIKI</footer>
+  
+  <script>
+    // Подтягиваем картинки из localStorage, если они сохранены в админке
+    ['lobby', 'rootbound', 'parasitic'].forEach(map => {
+      const url = localStorage.getItem('map_img_' + map);
+      if (url) {
+        const img = document.getElementById('img-' + map);
+        if (img) {
+          img.src = url;
+          img.classList.remove('hidden');
+        }
+      }
+    });
+  </script>
 </body>
 </html>
