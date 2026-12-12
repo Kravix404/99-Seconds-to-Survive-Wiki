@@ -47,27 +47,84 @@
     </button>
   </div>
 
+   <!-- Универсальная система предложения правок -->
+  <style>
+    #edit-tooltip {
+      position: absolute;
+      display: none;
+      background-color: #1f2937;
+      border: 1px solid #f59e0b;
+      color: #f59e0b;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 9999;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.15s ease;
+    }
+    #edit-tooltip:hover {
+      background-color: #f59e0b;
+      color: #090b0e;
+    }
+  </style>
+
+  <div id="edit-tooltip" onclick="openEditPopup()">✏️ Предложить правку</div>
+
   <script>
-    // Функция для заявок
-    function openEditModal(pageTitle) {
-      const reason = prompt(`Что нужно исправить на странице "${pageTitle}"?\n\nОпишите ошибку или неточность:`);
-      if (reason && reason.trim() !== '') {
-        // Получаем текущие заявки
-        const edits = JSON.parse(localStorage.getItem('99s_edits') || '[]');
+    let selectedText = '';
+    let selectedPage = document.title;
+
+    // Отслеживаем выделение мыши
+    document.addEventListener('mouseup', function(e) {
+      const tooltip = document.getElementById('edit-tooltip');
+      const selection = window.getSelection().toString().trim();
+
+      // Если текст выделен (длиной больше 3 символов)
+      if (selection.length > 3) {
+        selectedText = selection;
         
-        // Добавляем новую
-        edits.push({
-          article: pageTitle,
-          author: 'Аноним',
-          reason: reason.trim(),
-          date: new Date().toLocaleString()
-        });
-        
-        // Сохраняем обратно
-        localStorage.setItem('99s_edits', JSON.stringify(edits));
-        
-        alert('Спасибо! Заявка отправлена на модерацию.');
+        // Показываем плашку рядом с курсором
+        tooltip.style.display = 'block';
+        tooltip.style.left = (e.pageX + 10) + 'px';
+        tooltip.style.top = (e.pageY - 40) + 'px';
+        tooltip.style.opacity = '1';
+      } else {
+        tooltip.style.display = 'none';
       }
+    });
+
+    // Скрываем плашку при клике в пустоту
+    document.addEventListener('mousedown', function(e) {
+      if (e.target.id !== 'edit-tooltip') {
+        document.getElementById('edit-tooltip').style.display = 'none';
+      }
+    });
+
+    // Открытие окна правки
+    function openEditPopup() {
+      document.getElementById('edit-tooltip').style.display = 'none';
+      
+      const author = prompt("Выделенный текст:\n\"" + selectedText + "\"\n\nВведите ваше имя (или оставьте пустым для Анонима):");
+      if (author === null) return; // Отмена
+      
+      const reason = prompt("Что именно не так с этим текстом? Как это исправить?");
+      if (!reason || reason.trim() === '') return;
+
+      // Сохраняем заявку
+      const edits = JSON.parse(localStorage.getItem('99s_edits') || '[]');
+      edits.push({
+        article: selectedPage,
+        originalText: selectedText,
+        reason: reason.trim(),
+        author: author.trim() || 'Аноним',
+        date: new Date().toLocaleString()
+      });
+      
+      localStorage.setItem('99s_edits', JSON.stringify(edits));
+      alert('Спасибо! Ваша заявка на правку отправлена модератору.');
     }
   </script>
 </body>
