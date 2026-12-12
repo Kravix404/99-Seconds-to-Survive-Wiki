@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>99STS Wiki - Инструменты</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }, colors: { obsidian: '#090b0e', slatepanel: '#11151c', tacticalborder: '#1f2733' } } } }
+  </script>
+  <style>
+    body { background-color: #090b0e; background-image: linear-gradient(to right, rgba(31, 39, 51, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 39, 51, 0.35) 1px, transparent 1px); background-size: 32px 32px; color: #e2e8f0; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <header class="border-b border-tacticalborder bg-obsidian/95 p-4 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-mono font-bold text-black shadow-lg">99S</div><h1 class="text-xl font-bold text-white">99SECONDS WIKI</h1></a>
+      <nav class="hidden md:flex gap-4 text-sm font-semibold">
+        <a href="index.html" class="text-slate-300 hover:text-amber-300">Главная</a>
+        <a href="killers.html" class="text-slate-300 hover:text-amber-300">Убийцы</a>
+        <a href="tools.html" class="text-amber-400 border-b-2 border-amber-400 pb-1">Инструменты</a>
+        <a href="maps.html" class="text-slate-300 hover:text-amber-300">Карты</a>
+        <a href="lore.html" class="text-slate-300 hover:text-amber-300">Лор</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1 max-w-6xl w-full mx-auto p-6 space-y-6">
+    <h2 class="text-3xl font-extrabold text-white mb-6 border-b border-tacticalborder pb-2">Инструменты (Tools)</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Dart</h3><p class="text-xs font-mono text-slate-400 mb-3">40s | Speed-Based</p><p class="text-sm text-slate-300">Рывок, чтобы откинуть убийцу. Урон зависит от разбега.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Gulp</h3><p class="text-xs font-mono text-slate-400 mb-3">35s | Support</p><p class="text-sm text-slate-300">Временно вырубает убийцу. Можно воскресить союзников.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Quack</h3><p class="text-xs font-mono text-slate-400 mb-3">70s | Ranged</p><p class="text-sm text-slate-300">Утка-приманка. Отвлекает убийцу.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Slam</h3><p class="text-xs font-mono text-slate-400 mb-3">35s | Close-Range</p><p class="text-sm text-slate-300">Слэм по земле. Оглушает убийцу.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Rocket</h3><p class="text-xs font-mono text-slate-400 mb-3">30s | Support</p><p class="text-sm text-slate-300">Три заряда: рывок, подброс, взрыв.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Destruct</h3><p class="text-xs font-mono text-slate-400 mb-3">60s | Support</p><p class="text-sm text-slate-300">Ставит ловушки.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Remedy</h3><p class="text-xs font-mono text-slate-400 mb-3">20s | Healer</p><p class="text-sm text-slate-300">Лечит союзников.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Tracker</h3><p class="text-xs font-mono text-slate-400 mb-3">25s | Trapper</p><p class="text-sm text-slate-300">Ставит мины и тянет убийцу.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Shine</h3><p class="text-xs font-mono text-slate-400 mb-3">15s | Support</p><p class="text-sm text-slate-300">Блокирует урон на 5 секунд.</p></div>
+      <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-400 mb-1">Murmur</h3><p class="text-xs font-mono text-slate-400 mb-3">50s | Parry</p><p class="text-sm text-slate-300">Парирует атаки.</p></div>
+    </div>
+  </main>
+  <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto">99 SECONDS TO SURVIVE // WIKI</footer>
+</body>
+</html>
