@@ -4,20 +4,8 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>99STS Wiki - Админ-панель</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = { 
-      darkMode: 'class', 
-      theme: { 
-        extend: { 
-          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }, 
-          colors: { obsidian: '#090b0e', slatepanel: '#11151c', tacticalborder: '#1f2733' } 
-        } 
-      } 
-    }
-  </script>
-  <style>
-    body { background-color: #090b0e; background-image: linear-gradient(to right, rgba(31, 39, 51, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 39, 51, 0.35) 1px, transparent 1px); background-size: 32px 32px; color: #e2e8f0; }
-  </style>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }, colors: { obsidian: '#090b0e', slatepanel: '#11151c', tacticalborder: '#1f2733' } } } }</script>
+  <style>body { background-color: #090b0e; background-image: linear-gradient(to right, rgba(31, 39, 51, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 39, 51, 0.35) 1px, transparent 1px); background-size: 32px 32px; color: #e2e8f0; }</style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
   <header class="border-b border-tacticalborder bg-obsidian/95 p-4 sticky top-0 z-50 backdrop-blur-md">
@@ -36,36 +24,32 @@
     <div id="loginScreen" class="bg-slatepanel border border-tacticalborder rounded-2xl p-8 shadow-xl text-center">
       <h2 class="text-2xl font-bold text-white mb-4">Терминал доступа</h2>
       <textarea id="masterKeyInput" rows="3" class="w-full bg-obsidian border border-tacticalborder focus:border-amber-500 rounded-xl p-3 font-mono text-xs text-emerald-300 break-all focus:outline-none mb-4" placeholder="Введите ключ..."></textarea>
-      <button onclick="verifyMasterKey()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-obsidian font-extrabold text-sm uppercase tracking-wider shadow-lg">Войти</button>
+      <button id="loginBtn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-obsidian font-extrabold text-sm uppercase tracking-wider shadow-lg">Войти</button>
       <p id="loginError" class="text-rose-500 text-sm mt-3 hidden">Неверный ключ!</p>
     </div>
 
     <!-- Экран админки -->
     <div id="adminPanel" class="hidden space-y-6">
       
-      <!-- Табы -->
       <div class="flex flex-wrap gap-2 border-b border-tacticalborder pb-2">
-        <button onclick="switchTab('comments')" id="tab-comments" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-obsidian">💬 Комментарии</button>
-        <button onclick="switchTab('edits')" id="tab-edits" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white">📝 Правки</button>
-        <button onclick="switchTab('music')" id="tab-music" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white">🎵 Музыка</button>
-        <button onclick="switchTab('maps')" id="tab-maps" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white">🗺️ Фото карт</button>
-        <button onclick="switchTab('editor')" id="tab-editor" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white">✏️ Редактор</button>
-        <button onclick="lockSession()" class="ml-auto px-4 py-2 rounded-xl text-sm font-bold text-rose-400 hover:text-rose-300">🔒 Выйти</button>
+        <button id="tab-comments" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-obsidian">💬 Комментарии</button>
+        <button id="tab-edits" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white">📝 Правки</button>
+        <button id="tab-music" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white">🎵 Музыка</button>
+        <button id="tab-maps" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white">🗺️ Фото карт</button>
+        <button id="tab-editor" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white">✏️ Редактор</button>
+        <button id="btn-logout" class="ml-auto px-4 py-2 rounded-xl text-sm font-bold text-rose-400 hover:text-rose-300">🔒 Выйти</button>
       </div>
 
-      <!-- Вкладка: Комментарии -->
       <div id="content-comments" class="space-y-4">
         <h3 class="text-lg font-bold text-white">Модерация комментариев</h3>
         <div id="commentsList" class="space-y-3"></div>
       </div>
 
-      <!-- Вкладка: Правки -->
       <div id="content-edits" class="hidden space-y-4">
         <h3 class="text-lg font-bold text-white">Заявки на изменение текста</h3>
         <div id="editsList" class="space-y-3"></div>
       </div>
 
-      <!-- Вкладка: Музыка -->
       <div id="content-music" class="hidden space-y-4">
         <h3 class="text-lg font-bold text-white">Управление музыкой</h3>
         <div class="bg-slatepanel border border-tacticalborder rounded-xl p-4">
@@ -80,11 +64,10 @@
           </select>
           <input id="musicUrlNormal" type="text" placeholder="Ссылка на обычную музыку (MP3)" class="w-full bg-obsidian border border-tacticalborder rounded-lg px-3 py-2 text-sm text-white mb-2">
           <input id="musicUrlSecret" type="text" placeholder="Ссылка на секретную музыку (для Emory)" class="w-full bg-obsidian border border-tacticalborder rounded-lg px-3 py-2 text-sm text-white mb-2">
-          <button onclick="saveMusic()" class="px-4 py-2 bg-amber-500 text-obsidian rounded-lg text-sm font-bold mt-2">Сохранить музыку</button>
+          <button id="saveMusicBtn" class="px-4 py-2 bg-amber-500 text-obsidian rounded-lg text-sm font-bold mt-2">Сохранить музыку</button>
         </div>
       </div>
 
-      <!-- Вкладка: Фото карт -->
       <div id="content-maps" class="hidden space-y-4">
         <h3 class="text-lg font-bold text-white">Изображения карт</h3>
         <div class="bg-slatepanel border border-tacticalborder rounded-xl p-4">
@@ -105,21 +88,15 @@
             <option value="submerged_secondary">Submerged_Secondary</option>
           </select>
           <input id="mapImageUrl" type="text" placeholder="Ссылка на картинку (PNG/JPG)" class="w-full bg-obsidian border border-tacticalborder rounded-lg px-3 py-2 text-sm text-white mb-2">
-          <button onclick="saveMapImage()" class="px-4 py-2 bg-amber-500 text-obsidian rounded-lg text-sm font-bold mt-2">Сохранить фото</button>
+          <button id="saveMapBtn" class="px-4 py-2 bg-amber-500 text-obsidian rounded-lg text-sm font-bold mt-2">Сохранить фото</button>
         </div>
       </div>
 
-      <!-- Вкладка: Редактор страниц -->
       <div id="content-editor" class="hidden space-y-4">
         <h3 class="text-lg font-bold text-white">Режим редактирования страниц</h3>
         <div class="bg-slatepanel border border-tacticalborder rounded-xl p-6 text-center">
-          <p class="text-sm text-slate-300 mb-6">
-            Включите этот режим, чтобы редактировать текст прямо на любой странице сайта (убийцы, карты, лор и т.д.).<br>
-            После включения перейдите на нужную страницу, измените текст и нажмите «Сохранить».
-          </p>
-          <button onclick="toggleEditMode()" id="btn-edit-mode" class="px-6 py-3 rounded-xl text-sm font-bold border-2 transition-all w-full max-w-xs mx-auto block">
-            Проверка...
-          </button>
+          <p class="text-sm text-slate-300 mb-6">Включите этот режим, чтобы редактировать текст прямо на любой странице сайта.</p>
+          <button id="btn-edit-mode" class="px-6 py-3 rounded-xl text-sm font-bold border-2 transition-all w-full max-w-xs mx-auto block">Проверка...</button>
         </div>
       </div>
 
@@ -128,168 +105,7 @@
 
   <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto">99 SECONDS TO SURVIVE // ADMIN</footer>
 
-  <script>
-    const MASTER_KEY = "99S-OMEGA-ROOT-X7K9P2M4V8L1Q6W3Z5N0B8C4D2F7G9H1J3K5L7M9N2P4Q6R8S0T2V4W6X8Y0Z1A3B5C7D9E1F3G5H7J9K1L3M5N7P9Q1R3S5T7U9V1W3X5Y7Z9A2B4C6D8E0F2G4H6J8K0L2M4N6P8Q0R2S4T6U8V0W2X4Y6Z8-SIGMA-VAULT-2026-AUTH-TOKEN-MAX-ENTROPY-9948271650394817263549081726354";
-
-    function verifyMasterKey() {
-      const input = document.getElementById("masterKeyInput").value.trim();
-      if (input === MASTER_KEY) {
-        document.getElementById("loginScreen").classList.add("hidden");
-        document.getElementById("adminPanel").classList.remove("hidden");
-        document.getElementById("loginError").classList.add("hidden");
-        sessionStorage.setItem("99s_admin_auth", "true");
-        loadAdminData();
-        updateEditModeButton();
-      } else {
-        document.getElementById("loginError").classList.remove("hidden");
-      }
-    }
-
-    function switchTab(tab) {
-      ['comments', 'edits', 'music', 'maps', 'editor'].forEach(t => {
-        document.getElementById('content-' + t).classList.add('hidden');
-        document.getElementById('tab-' + t).className = 'px-4 py-2 rounded-xl text-sm font-bold text-slate-300 hover:text-white';
-      });
-      document.getElementById('content-' + tab).classList.remove('hidden');
-      document.getElementById('tab-' + tab).className = 'px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-obsidian';
-
-      if (tab === 'comments') renderComments();
-      if (tab === 'edits') renderEdits();
-      if (tab === 'editor') updateEditModeButton();
-    }
-
-    function lockSession() {
-      sessionStorage.removeItem("99s_admin_auth");
-      location.reload();
-    }
-
-    // --- Режим Редактора ---
-    function toggleEditMode() {
-      const currentMode = localStorage.getItem('99s_edit_mode') === 'true';
-      localStorage.setItem('99s_edit_mode', !currentMode);
-      updateEditModeButton();
-    }
-
-    function updateEditModeButton() {
-      const btn = document.getElementById('btn-edit-mode');
-      if (!btn) return;
-      
-      const isEditMode = localStorage.getItem('99s_edit_mode') === 'true';
-      if (isEditMode) {
-        btn.innerHTML = '🟢 Режим редактора: ВКЛЮЧЕН';
-        btn.className = 'px-6 py-3 rounded-xl text-sm font-bold transition-all w-full max-w-xs mx-auto block bg-emerald-500 text-obsidian shadow-lg hover:bg-emerald-400';
-      } else {
-        btn.innerHTML = '⚪ Режим редактора: ВЫКЛЮЧЕН';
-        btn.className = 'px-6 py-3 rounded-xl text-sm font-bold transition-all w-full max-w-xs mx-auto block border-2 border-rose-500 text-rose-400 hover:bg-rose-500/10';
-      }
-    }
-
-    // --- Комментарии ---
-    function renderComments() {
-      const list = document.getElementById('commentsList');
-      const comments = JSON.parse(localStorage.getItem('99s_comments') || '[]');
-      if (comments.length === 0) {
-        list.innerHTML = '<p class="text-sm text-slate-400">Нет комментариев.</p>';
-        return;
-      }
-      list.innerHTML = comments.map((c, i) => `
-        <div class="bg-obsidian border border-tacticalborder rounded-xl p-4">
-          <div class="flex justify-between items-start mb-2">
-            <div><span class="font-bold text-amber-400">${c.author}</span> <span class="text-xs text-slate-500">${c.date}</span></div>
-            <button onclick="deleteComment(${i})" class="text-rose-400 text-xs hover:underline">Удалить</button>
-          </div>
-          <p class="text-sm text-slate-300 mb-2">${c.text}</p>
-          <input type="text" id="reply-${i}" placeholder="Ответить от админа..." class="w-full bg-slatepanel border border-tacticalborder rounded-lg px-2 py-1 text-xs text-white mb-1">
-          <button onclick="replyComment(${i})" class="text-xs text-emerald-400 hover:underline">Отправить ответ</button>
-        </div>
-      `).join('');
-    }
-
-    function deleteComment(index) {
-      let comments = JSON.parse(localStorage.getItem('99s_comments') || '[]');
-      comments.splice(index, 1);
-      localStorage.setItem('99s_comments', JSON.stringify(comments));
-      renderComments();
-    }
-
-    function replyComment(index) {
-      const reply = document.getElementById('reply-' + index).value.trim();
-      if (!reply) return;
-      let comments = JSON.parse(localStorage.getItem('99s_comments') || '[]');
-      comments[index].adminReply = reply;
-      localStorage.setItem('99s_comments', JSON.stringify(comments));
-      renderComments();
-    }
-
-    // --- Правки ---
-        // --- Правки ---
-    function renderEdits() {
-      const list = document.getElementById('editsList');
-      const edits = JSON.parse(localStorage.getItem('99s_edits') || '[]');
-      if (edits.length === 0) {
-        list.innerHTML = '<p class="text-sm text-slate-400">Нет заявок на правки.</p>';
-        return;
-      }
-      list.innerHTML = edits.map((e, i) => `
-        <div class="bg-obsidian border border-tacticalborder rounded-xl p-4">
-          <div class="flex justify-between mb-2">
-            <span class="font-bold text-amber-400">${e.article} (от ${e.author})</span>
-            <span class="text-xs text-slate-500">${e.date}</span>
-          </div>
-          <div class="mb-3 p-2 bg-slatepanel rounded text-xs text-slate-400 border-l-2 border-rose-500">
-            <b>Оригинал:</b> "${e.originalText || 'Не указан'}"
-          </div>
-          <p class="text-sm text-slate-300 mb-3"><b>Предложение:</b> ${e.reason}</p>
-          <div class="flex gap-2">
-            <button onclick="approveEdit(${i})" class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded hover:bg-emerald-500/30">Принять</button>
-            <button onclick="rejectEdit(${i})" class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded hover:bg-rose-500/30">Отклонить</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function approveEdit(index) {
-      let edits = JSON.parse(localStorage.getItem('99s_edits') || '[]');
-      edits.splice(index, 1);
-      localStorage.setItem('99s_edits', JSON.stringify(edits));
-      renderEdits();
-    }
-
-    function rejectEdit(index) {
-      let edits = JSON.parse(localStorage.getItem('99s_edits') || '[]');
-      edits.splice(index, 1);
-      localStorage.setItem('99s_edits', JSON.stringify(edits));
-      renderEdits();
-    }
-
-    // --- Сохранение ---
-    function saveMusic() {
-      const target = document.getElementById('musicTarget').value;
-      const normal = document.getElementById('musicUrlNormal').value.trim();
-      const secret = document.getElementById('musicUrlSecret').value.trim();
-      if (normal) localStorage.setItem('music_' + target + '_normal', normal);
-      if (target === 'emory' && secret) localStorage.setItem('music_emory_secret', secret);
-      alert('Музыка сохранена!');
-    }
-
-    function saveMapImage() {
-      const target = document.getElementById('mapTarget').value;
-      const url = document.getElementById('mapImageUrl').value.trim();
-      if (url) localStorage.setItem('map_img_' + target, url);
-      alert('Фото карты сохранено!');
-    }
-
-    function loadAdminData() {
-      renderComments();
-      renderEdits();
-    }
-
-    if (sessionStorage.getItem("99s_admin_auth") === "true") {
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("adminPanel").classList.remove("hidden");
-      loadAdminData();
-      updateEditModeButton();
-    }
-  </script>
+  <!-- ПОДКЛЮЧАЕМ СКРИПТ (он будет обфусцирован) -->
+  <script src="admin.js"></script>
 </body>
 </html>
