@@ -5,7 +5,30 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }, colors: { obsidian: '#090b0e', slatepanel: '#11151c', tacticalborder: '#1f2733' } } } }</script>
-  <style>body { background-color: #090b0e; background-image: linear-gradient(to right, rgba(31, 39, 51, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 39, 51, 0.35) 1px, transparent 1px); background-size: 32px 32px; color: #e2e8f0; }</style>
+  <style>
+    body { background-color: #090b0e; background-image: linear-gradient(to right, rgba(31, 39, 51, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 39, 51, 0.35) 1px, transparent 1px); background-size: 32px 32px; color: #e2e8f0; }
+    /* Стиль для плашки правки */
+    #edit-tooltip {
+      position: absolute;
+      display: none;
+      background-color: #1f2937;
+      border: 1px solid #f59e0b;
+      color: #f59e0b;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 9999;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.15s ease;
+    }
+    #edit-tooltip:hover {
+      background-color: #f59e0b;
+      color: #090b0e;
+    }
+  </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
   <header class="border-b border-tacticalborder bg-obsidian/95 p-4 sticky top-0 z-50 backdrop-blur-md">
@@ -102,86 +125,27 @@
     <p>99 SECONDS TO SURVIVE // COMMUNITY WIKI</p>
   </footer>
 
+  <!-- Плашка для правки (изначально скрыта) -->
+  <div id="edit-tooltip" onclick="openEditPopup()">✏️ Предложить правку</div>
+
   <script>
-    // Подтягиваем музыку, если она была сохранена в админке
+    // 1. Подтягиваем музыку из админки
     const audioUrl = localStorage.getItem('music_bloom_normal');
     if(audioUrl){
       document.getElementById('musicBox').innerHTML = `<h3 class="text-xs font-mono text-slate-400 uppercase mb-2">Chase Theme</h3><audio controls class="w-full"><source src="${audioUrl}" type="audio/mpeg"></audio>`;
     }
-  </script>
-  <!-- Кнопка "Предложить правку" -->
-  <div class="text-center mt-8 mb-4">
-    <button onclick="openEditModal(document.title)" class="px-6 py-2 bg-obsidian hover:bg-slatepanel border border-tacticalborder hover:border-amber-500 rounded-xl text-sm font-semibold text-amber-400 transition-all shadow-lg">
-      ✏️ Предложить правку на этой странице
-    </button>
-  </div>
 
-    <!-- Универсальная система предложения правок -->
-  <style>
-    #edit-tooltip {
-      position: absolute;
-      display: none;
-      background-color: #1f2937;
-      border: 1px solid #f59e0b;
-      color: #f59e0b;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      cursor: pointer;
-      z-index: 9999;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-      transition: opacity 0.15s ease;
-    }
-    #edit-tooltip:hover {
-      background-color: #f59e0b;
-      color: #090b0e;
-    }
-  </style>
-
-  <div id="edit-tooltip" onclick="openEditPopup()">✏️ Предложить правку</div>
-
-    <!-- Универсальная система предложения правок -->
-  <style>
-    #edit-tooltip {
-      position: absolute;
-      display: none;
-      background-color: #1f2937;
-      border: 1px solid #f59e0b;
-      color: #f59e0b;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      cursor: pointer;
-      z-index: 9999;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-      transition: opacity 0.15s ease;
-    }
-    #edit-tooltip:hover {
-      background-color: #f59e0b;
-      color: #090b0e;
-    }
-  </style>
-
-  <div id="edit-tooltip" onclick="openEditPopup()">✏️ Предложить правку</div>
-
-  <script>
+    // 2. Система предложения правок при выделении текста
     let selectedText = '';
     let selectedPage = document.title;
 
-    // Отслеживаем выделение мыши
     document.addEventListener('mouseup', function(e) {
       const tooltip = document.getElementById('edit-tooltip');
       const selection = window.getSelection().toString().trim();
 
-      // Если текст выделен (длиной больше 3 символов)
+      // Если выделено больше 3 символов
       if (selection.length > 3) {
         selectedText = selection;
-        
-        // Показываем плашку рядом с курсором
         tooltip.style.display = 'block';
         tooltip.style.left = (e.pageX + 10) + 'px';
         tooltip.style.top = (e.pageY - 40) + 'px';
@@ -191,24 +155,21 @@
       }
     });
 
-    // Скрываем плашку при клике в пустоту
     document.addEventListener('mousedown', function(e) {
       if (e.target.id !== 'edit-tooltip') {
         document.getElementById('edit-tooltip').style.display = 'none';
       }
     });
 
-    // Открытие окна правки
     function openEditPopup() {
       document.getElementById('edit-tooltip').style.display = 'none';
       
-      const author = prompt("Выделенный текст:\n\"" + selectedText + "\"\n\nВведите ваше имя (или оставьте пустым для Анонима):");
-      if (author === null) return; // Отмена
+      const author = prompt("Выделенный текст:\n\"" + selectedText + "\"\n\nВведите ваше имя (оставьте пустым для Анонима):");
+      if (author === null) return;
       
       const reason = prompt("Что именно не так с этим текстом? Как это исправить?");
       if (!reason || reason.trim() === '') return;
 
-      // Сохраняем заявку
       const edits = JSON.parse(localStorage.getItem('99s_edits') || '[]');
       edits.push({
         article: selectedPage,
@@ -219,7 +180,7 @@
       });
       
       localStorage.setItem('99s_edits', JSON.stringify(edits));
-      alert('Спасибо! Ваша заявка на правку отправлена модератору.');
+      alert('Спасибо! Ваша заявка отправлена модератору.');
     }
   </script>
 </body>
