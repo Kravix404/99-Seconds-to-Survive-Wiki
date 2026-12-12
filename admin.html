@@ -20,7 +20,7 @@
     <!-- Экран входа -->
     <div id="loginScreen" class="bg-slatepanel border border-tacticalborder rounded-2xl p-8 shadow-xl text-center">
       <h2 class="text-2xl font-bold text-white mb-4">Терминал доступа</h2>
-      <textarea id="masterKeyInput" rows="3" class="w-full bg-obsidian border border-tacticalborder focus:border-amber-500 rounded-xl p-3 font-mono text-xs text-emerald-300 break-all focus:outline-none mb-4" placeholder="99S-OMEGA-ROOT-..."></textarea>
+      <textarea id="masterKeyInput" rows="3" class="w-full bg-obsidian border border-tacticalborder focus:border-amber-500 rounded-xl p-3 font-mono text-xs text-emerald-300 break-all focus:outline-none mb-4" placeholder="Введите ключ..."></textarea>
       <button onclick="verifyMasterKey()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-obsidian font-extrabold text-sm uppercase tracking-wider shadow-lg">Войти</button>
       <p id="loginError" class="text-rose-500 text-sm mt-3 hidden">Неверный ключ!</p>
     </div>
@@ -31,32 +31,39 @@
       <!-- Управление музыкой -->
       <div class="bg-slatepanel border border-tacticalborder rounded-2xl p-6">
         <h3 class="text-lg font-bold text-white mb-4 border-b border-tacticalborder pb-2">🎵 Управление музыкой</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-mono text-slate-400 mb-1">Персонаж/Карта</label>
-            <select id="musicTarget" class="w-full bg-obsidian border border-tacticalborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
-              <option value="vernon">Vernon</option>
-              <option value="emory">Emory</option>
-              <option value="bloom">Bloom Eye</option>
-              <option value="lost">Lost Knight</option>
-              <option value="harvester">Harvester</option>
-              <option value="dark">Dark Prophet</option>
-              <option value="knell">Knell</option>
-              <option value="lobby">The Lobby (Карта)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-mono text-slate-400 mb-1">Ссылка на MP3</label>
-            <input id="musicUrl" type="text" placeholder="https://example.com/theme.mp3" class="w-full bg-obsidian border border-tacticalborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
-          </div>
+        
+        <div class="mb-4">
+          <label class="block text-xs font-mono text-slate-400 mb-1">Персонаж/Карта</label>
+          <select id="musicTarget" onchange="toggleSecretInput()" class="w-full bg-obsidian border border-tacticalborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+            <option value="vernon">Vernon</option>
+            <option value="emory">Emory</option>
+            <option value="bloom">Bloom Eye</option>
+            <option value="lost">Lost Knight</option>
+            <option value="harvester">Harvester</option>
+            <option value="dark">Dark Prophet</option>
+            <option value="knell">Knell</option>
+            <option value="lobby">The Lobby (Карта)</option>
+          </select>
         </div>
-        <button onclick="saveMusic()" class="mt-4 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-obsidian rounded-xl text-xs font-bold transition-all">Сохранить ссылку</button>
+
+        <!-- Поле для обычной музыки -->
+        <div class="mb-3">
+          <label class="block text-xs font-mono text-slate-400 mb-1">Ссылка на MP3 (Обычная)</label>
+          <input id="musicUrlNormal" type="text" placeholder="https://example.com/theme.mp3" class="w-full bg-obsidian border border-tacticalborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+        </div>
+
+        <!-- Дополнительное поле для секретной музыки (только для Emory) -->
+        <div id="secretMusicContainer" class="mb-3 hidden">
+          <label class="block text-xs font-mono text-amber-400 mb-1">Ссылка на MP3 (Секретная тема)</label>
+          <input id="musicUrlSecret" type="text" placeholder="https://example.com/secret_theme.mp3" class="w-full bg-obsidian border border-tacticalborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+        </div>
+
+        <button onclick="saveMusic()" class="mt-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-obsidian rounded-xl text-xs font-bold transition-all">Сохранить ссылки</button>
       </div>
 
       <div class="text-right">
         <button onclick="lockSession()" class="px-4 py-2 bg-rose-500/15 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-semibold">🔒 Выйти</button>
       </div>
-
     </div>
   </main>
 
@@ -65,7 +72,17 @@
   <script>
     const MASTER_KEY = "99S-OMEGA-ROOT-X7K9P2M4V8L1Q6W3Z5N0B8C4D2F7G9H1J3K5L7M9N2P4Q6R8S0T2V4W6X8Y0Z1A3B5C7D9E1F3G5H7J9K1L3M5N7P9Q1R3S5T7U9V1W3X5Y7Z9A2B4C6D8E0F2G4H6J8K0L2M4N6P8Q0R2S4T6U8V0W2X4Y6Z8-SIGMA-VAULT-2026-AUTH-TOKEN-MAX-ENTROPY-9948271650394817263549081726354";
 
-    // Функция проверки ключа
+    // Показ/скрытие поля для секретной музыки
+    function toggleSecretInput() {
+      const target = document.getElementById("musicTarget").value;
+      const secretBox = document.getElementById("secretMusicContainer");
+      if (target === 'emory') {
+        secretBox.classList.remove("hidden");
+      } else {
+        secretBox.classList.add("hidden");
+      }
+    }
+
     function verifyMasterKey() {
       const input = document.getElementById("masterKeyInput").value.trim();
       const errorText = document.getElementById("loginError");
@@ -75,22 +92,34 @@
         document.getElementById("adminPanel").classList.remove("hidden");
         errorText.classList.add("hidden");
         sessionStorage.setItem("99s_admin_auth", "true");
+        toggleSecretInput(); // Проверяем, не выбран ли Эмори по умолчанию
       } else {
         errorText.classList.remove("hidden");
       }
     }
 
-    // Функция сохранения музыки
     function saveMusic() {
       const target = document.getElementById("musicTarget").value;
-      const url = document.getElementById("musicUrl").value.trim();
-      if (url) {
-        localStorage.setItem('music_' + target, url);
-        alert('Музыка для ' + target + ' сохранена!');
+      const urlNormal = document.getElementById("musicUrlNormal").value.trim();
+      
+      // Сохраняем обычную музыку
+      if (urlNormal) {
+        localStorage.setItem('music_' + target + '_normal', urlNormal);
       } else {
-        localStorage.removeItem('music_' + target);
-        alert('Музыка для ' + target + ' удалена.');
+        localStorage.removeItem('music_' + target + '_normal');
       }
+
+      // Если это Эмори, сохраняем и секретную
+      if (target === 'emory') {
+        const urlSecret = document.getElementById("musicUrlSecret").value.trim();
+        if (urlSecret) {
+          localStorage.setItem('music_emory_secret', urlSecret);
+        } else {
+          localStorage.removeItem('music_emory_secret');
+        }
+      }
+
+      alert('Музыка для ' + target + ' сохранена!');
     }
 
     function lockSession() {
@@ -98,10 +127,11 @@
       location.reload();
     }
 
-    // Автовход при обновлении страницы
+    // Автовход
     if (sessionStorage.getItem("99s_admin_auth") === "true") {
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("adminPanel").classList.remove("hidden");
+      toggleSecretInput();
     }
   </script>
 </body>
