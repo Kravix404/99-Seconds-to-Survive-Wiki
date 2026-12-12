@@ -1,117 +1,36 @@
 <!DOCTYPE html>
 <html lang="ru" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>99STS Wiki - Убийцы</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>99STS Wiki - Убийцы</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }, colors: { obsidian: '#090b0e', slatepanel: '#11151c', tacticalborder: '#1f2733' } } } }
-  </script>
-  <style>
-    body { background-color: #090b0e; background-image: linear-gradient(to right, rgba(31, 39, 51, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 39, 51, 0.35) 1px, transparent 1px); background-size: 32px 32px; color: #e2e8f0; }
-  </style>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }, colors: { obsidian: '#090b0e', slatepanel: '#11151c', tacticalborder: '#1f2733' } } } }</script>
+  <style>body { background-color: #090b0e; background-image: linear-gradient(to right, rgba(31, 39, 51, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 39, 51, 0.35) 1px, transparent 1px); background-size: 32px 32px; color: #e2e8f0; }</style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
   <header class="border-b border-tacticalborder bg-obsidian/95 p-4 sticky top-0 z-50 backdrop-blur-md">
     <div class="max-w-6xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-mono font-bold text-black shadow-lg">99S</div>
-        <h1 class="text-xl font-bold text-white tracking-tight">99SECONDS WIKI</h1>
-      </div>
+      <a href="index.html" class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-mono font-bold text-black shadow-lg">99S</div><h1 class="text-xl font-bold text-white">99SECONDS WIKI</h1></a>
       <nav class="hidden md:flex gap-4 text-sm font-semibold">
-        <a href="index.html" class="text-slate-300 hover:text-amber-300">Главная</a>
-        <a href="killers.html" class="text-amber-400 border-b-2 border-amber-400 pb-1">Убийцы</a>
-        <a href="tools.html" class="text-slate-300 hover:text-amber-300">Инструменты</a>
-        <a href="maps.html" class="text-slate-300 hover:text-amber-300">Карты</a>
+        <a href="index.html" class="text-slate-300 hover:text-amber-300">Главная</a><a href="killers.html" class="text-amber-400 border-b-2 border-amber-400 pb-1">Убийцы</a><a href="tools.html" class="text-slate-300 hover:text-amber-300">Инструменты</a><a href="maps.html" class="text-slate-300 hover:text-amber-300">Карты</a><a href="lore.html" class="text-slate-300 hover:text-amber-300">Лор</a>
       </nav>
     </div>
   </header>
-
   <main class="flex-1 max-w-6xl w-full mx-auto p-6 space-y-6">
     <h2 class="text-3xl font-extrabold text-white mb-6 border-b border-tacticalborder pb-2">Убийцы (Killers)</h2>
-    
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Vernon -->
-      <a href="killer_vernon.html" class="bg-slatepanel border border-tacticalborder hover:border-rose-500/50 rounded-2xl p-6 flex gap-4 transition-all group">
-        <div class="w-16 h-16 bg-rose-500/20 rounded-xl flex items-center justify-center text-2xl">🔪</div>
-        <div>
-          <h3 class="text-xl font-bold text-white group-hover:text-rose-400">Vernon</h3>
-          <p class="text-xs font-mono text-amber-400 mt-1">Rushdown / Stealth</p>
-          <p class="text-sm text-slate-400 mt-2">Стартовый убийца. Использует смоукбомбы и нож.</p>
-        </div>
-      </a>
-      
-      <!-- Emory -->
-      <a href="killer_emory.html" class="bg-slatepanel border border-tacticalborder hover:border-sky-500/50 rounded-2xl p-6 flex gap-4 transition-all group">
-        <div class="w-16 h-16 bg-sky-500/20 rounded-xl flex items-center justify-center text-2xl">👁️</div>
-        <div>
-          <h3 class="text-xl font-bold text-white group-hover:text-sky-400">Emory</h3>
-          <p class="text-xs font-mono text-amber-400 mt-1">Control</p>
-          <p class="text-sm text-slate-400 mt-2">Запоминает выживших и отправляет их в Hereafter.</p>
-        </div>
-      </a>
-
-      <!-- Bloom Eye -->
-      <a href="killer_bloom.html" class="bg-slatepanel border border-tacticalborder hover:border-emerald-500/50 rounded-2xl p-6 flex gap-4 transition-all group">
-        <div class="w-16 h-16 bg-emerald-500/20 rounded-xl flex items-center justify-center text-2xl">🌸</div>
-        <div>
-          <h3 class="text-xl font-bold text-white group-hover:text-emerald-400">Bloom Eye</h3>
-          <p class="text-xs font-mono text-amber-400 mt-1">Zoner / Trapper</p>
-          <p class="text-sm text-slate-400 mt-2">Использует фонари и ядовитые лозы.</p>
-        </div>
-      </a>
+      <a href="killer_vernon.html" class="bg-slatepanel border border-tacticalborder hover:border-rose-500/50 rounded-2xl p-6 transition-all group"><div class="text-3xl mb-2">🔪</div><h3 class="text-xl font-bold text-white group-hover:text-rose-400">Vernon</h3><p class="text-xs font-mono text-slate-400">Rushdown / Stealth</p></a>
+      <a href="killer_emory.html" class="bg-slatepanel border border-tacticalborder hover:border-sky-500/50 rounded-2xl p-6 transition-all group"><div class="text-3xl mb-2">👁️</div><h3 class="text-xl font-bold text-white group-hover:text-sky-400">Emory</h3><p class="text-xs font-mono text-slate-400">Control</p></a>
+      <a href="killer_bloom.html" class="bg-slatepanel border border-tacticalborder hover:border-emerald-500/50 rounded-2xl p-6 transition-all group"><div class="text-3xl mb-2">🌸</div><h3 class="text-xl font-bold text-white group-hover:text-emerald-400">Bloom Eye</h3><p class="text-xs font-mono text-slate-400">Zoner / Trapper</p></a>
+      <a href="killer_lost.html" class="bg-slatepanel border border-tacticalborder hover:border-purple-500/50 rounded-2xl p-6 transition-all group"><div class="text-3xl mb-2">⚔️</div><h3 class="text-xl font-bold text-white group-hover:text-purple-400">Lost Knight</h3><p class="text-xs font-mono text-slate-400">Tank / Berserker</p></a>
+      <a href="killer_harvester.html" class="bg-slatepanel border border-tacticalborder hover:border-amber-500/50 rounded-2xl p-6 transition-all group"><div class="text-3xl mb-2">💀</div><h3 class="text-xl font-bold text-white group-hover:text-amber-400">Harvester</h3><p class="text-xs font-mono text-slate-400">Melee</p></a>
+      <a href="killer_dark.html" class="bg-slatepanel border border-tacticalborder hover:border-indigo-500/50 rounded-2xl p-6 transition-all group"><div class="text-3xl mb-2">📜</div><h3 class="text-xl font-bold text-white group-hover:text-indigo-400">Dark Prophet</h3><p class="text-xs font-mono text-slate-400">Killer</p></a>
+      <a href="killer_knell.html" class="bg-slatepanel border border-tacticalborder hover:border-gray-500/50 rounded-2xl p-6 transition-all group"><div class="text-3xl mb-2">🔔</div><h3 class="text-xl font-bold text-white group-hover:text-gray-400">Knell</h3><p class="text-xs font-mono text-slate-400">Unknown</p></a>
     </div>
   </main>
-
-  <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500">
-    <p>99 SECONDS TO SURVIVE // COMMUNITY WIKI</p>
-  </footer>
-    <!-- СИСТЕМА РЕДАКТИРОВАНИЯ -->
-  <div id="edit-controls" class="fixed bottom-4 right-4 z-50 hidden flex-col gap-2">
-    <button onclick="savePageChanges()" class="px-4 py-3 bg-emerald-500 text-obsidian font-bold rounded-xl shadow-lg hover:bg-emerald-400 transition-all">💾 Сохранить изменения</button>
-    <button onclick="resetPageChanges()" class="px-4 py-2 bg-rose-500/80 text-white font-bold rounded-xl shadow-lg hover:bg-rose-500 transition-all text-xs">Сбросить страницу</button>
-  </div>
-
-  <script>
-    // Проверяем, включен ли режим редактора в админке
-    const isEditMode = localStorage.getItem('99s_edit_mode') === 'true';
-    const pageKey = window.location.pathname.split('/').pop() || 'index.html'; // Имя файла (например, killer_bloom.html)
-
-    if (isEditMode) {
-      // Показываем кнопки сохранения
-      document.getElementById('edit-controls').classList.remove('hidden');
-      document.getElementById('edit-controls').classList.add('flex');
-
-      // Делаем контент редактируемым
-      const mainContent = document.querySelector('main');
-      if (mainContent) {
-        mainContent.setAttribute('contenteditable', 'true');
-        mainContent.classList.add('outline-dashed', 'outline-2', 'outline-amber-500/30', 'focus:outline-amber-500', 'rounded-lg');
-      }
-    }
-
-    // Загружаем сохраненные изменения (если они есть)
-    const savedContent = localStorage.getItem('edited_page_' + pageKey);
-    if (savedContent) {
-      document.querySelector('main').innerHTML = savedContent;
-    }
-
-    // Сохраняем
-    function savePageChanges() {
-      const content = document.querySelector('main').innerHTML;
-      localStorage.setItem('edited_page_' + pageKey, content);
-      alert('Изменения сохранены! Они будут отображаться при следующем открытии.');
-    }
-
-    // Сбрасываем (удаляем сохранения и перезагружаем)
-    function resetPageChanges() {
-      if (confirm('Вы уверены? Все ваши изменения на этой странице будут удалены.')) {
-        localStorage.removeItem('edited_page_' + pageKey);
-        location.reload();
-      }
-    }
-  </script>
+  <footer class="border-t border-tacticalborder bg-slatepanel/60 p-6 text-center text-xs text-slate-500 mt-auto"><p>99 SECONDS TO SURVIVE // WIKI</p></footer>
+  
+  <script src="editor.js"></script>
+  <script src="suggest-edit.js"></script>
 </body>
 </html>
