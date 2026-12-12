@@ -65,4 +65,49 @@
     <p>99 SECONDS TO SURVIVE // COMMUNITY WIKI</p>
   </footer>
 </body>
+    <!-- СИСТЕМА РЕДАКТИРОВАНИЯ -->
+  <div id="edit-controls" class="fixed bottom-4 right-4 z-50 hidden flex-col gap-2">
+    <button onclick="savePageChanges()" class="px-4 py-3 bg-emerald-500 text-obsidian font-bold rounded-xl shadow-lg hover:bg-emerald-400 transition-all">💾 Сохранить изменения</button>
+    <button onclick="resetPageChanges()" class="px-4 py-2 bg-rose-500/80 text-white font-bold rounded-xl shadow-lg hover:bg-rose-500 transition-all text-xs">Сбросить страницу</button>
+  </div>
+
+  <script>
+    // Проверяем, включен ли режим редактора в админке
+    const isEditMode = localStorage.getItem('99s_edit_mode') === 'true';
+    const pageKey = window.location.pathname.split('/').pop() || 'index.html'; // Имя файла (например, killer_bloom.html)
+
+    if (isEditMode) {
+      // Показываем кнопки сохранения
+      document.getElementById('edit-controls').classList.remove('hidden');
+      document.getElementById('edit-controls').classList.add('flex');
+
+      // Делаем контент редактируемым
+      const mainContent = document.querySelector('main');
+      if (mainContent) {
+        mainContent.setAttribute('contenteditable', 'true');
+        mainContent.classList.add('outline-dashed', 'outline-2', 'outline-amber-500/30', 'focus:outline-amber-500', 'rounded-lg');
+      }
+    }
+
+    // Загружаем сохраненные изменения (если они есть)
+    const savedContent = localStorage.getItem('edited_page_' + pageKey);
+    if (savedContent) {
+      document.querySelector('main').innerHTML = savedContent;
+    }
+
+    // Сохраняем
+    function savePageChanges() {
+      const content = document.querySelector('main').innerHTML;
+      localStorage.setItem('edited_page_' + pageKey, content);
+      alert('Изменения сохранены! Они будут отображаться при следующем открытии.');
+    }
+
+    // Сбрасываем (удаляем сохранения и перезагружаем)
+    function resetPageChanges() {
+      if (confirm('Вы уверены? Все ваши изменения на этой странице будут удалены.')) {
+        localStorage.removeItem('edited_page_' + pageKey);
+        location.reload();
+      }
+    }
+  </script>
 </html>
